@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="Chinmayi GS, portfolio, full stack dev, personal portfolio" />
+    <meta name="description" content="Welcome to Chinmayi's Portfolio. Full-Stack Web Developer." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Portfolio | Chinmayi GS</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap");
+        @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            text-decoration: none;
+            outline: none;
+            border: none;
+            transition: all 0.2s linear;
+        }
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        html::-webkit-scrollbar { width: 0.8rem; }
+        html::-webkit-scrollbar-track { background: rgb(235, 202, 245); }
+        html::-webkit-scrollbar-thumb { background: #420177; }
+
+        body {
+            background: #cbdcf7;
+            font-family: "Poppins", sans-serif;
+        }
+        *::selection { background: #da2b2b; color: #fff; }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.7rem 10%;
+            height: 6.5rem;
+            background-color: #fff;
+            box-shadow: 0 1px 4px rgba(146,161,176,0.3);
+        }
+        section { min-height: 100vh; padding: 2rem 9%; }
+        .heading { font-size: 3.5rem; color: rgb(32,32,32); font-weight: 800; text-align: center; text-transform: capitalize; }
+        .heading span { color: rgb(167,3,30); }
+
+        header .logo { font-size: 1.9rem; font-weight: 800; color: #0e2431; text-transform: capitalize; }
+        header .logo:hover { color: #da0416; }
+        header .navbar ul { list-style: none; display: flex; justify-content: center; align-items: center; }
+        header .navbar li { margin-left: 2.5rem; }
+        header .navbar ul li a { font-size: 1.57rem; color: #0e2431; font-weight: 600; letter-spacing: 0.04rem; text-transform: capitalize; }
+        header .navbar ul li a.active,
+        header .navbar ul li a:hover { color: #da0416; border-bottom: 0.2rem solid #da0416; padding: 0.5rem 0; }
+
+        #menu { font-size: 3rem; cursor: pointer; color: rgb(24,2,63); display: none; }
+
+        @media (max-width: 768px) {
+            #menu { display: block; }
+            header .navbar { position: fixed; top: 6.5rem; right: -120%; width: 75%; height: 100%; background-color: #0e0f31; }
+            header .navbar ul { flex-flow: column; padding: 1rem; }
+            header .navbar ul li { text-align: center; width: 26rem; margin: 1rem 0; border-radius: 0.5rem; }
+            header .navbar ul li a { display: block; padding: 1rem; color: #fff; font-size: 2rem; }
+            header .navbar ul li a.active,
+            header .navbar ul li a:hover { padding: 1rem; color: #fff; border-radius: 0.5rem; border-bottom: 0.5rem solid #da0416; }
+            header .navbar.nav-toggle { right: 0; }
+        }
+
+        /* HERO */
+        .home {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            min-height: 100vh;
+            align-items: center;
+            padding-top: 8rem;
+        }
+        .home .content { flex: 1 1 40rem; padding-top: 1rem; z-index: 1; }
+        .home .image { flex: 1 1 40rem; z-index: 1; }
+        .home .image img { width: 100%; max-width: 42rem; margin-top: 5rem; margin-left: 6rem; border-radius: 2%; box-shadow: 0 2px 8px rgba(0,0,0,0.3); cursor: pointer; }
+        .home .image img:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .home .content h2 { font-size: 5rem; font-weight: 800; color: #002057; text-transform: capitalize; }
+        .home .content h2 span { font-size: 5rem; font-weight: 800; color: #ff7b00; }
+        .home .content p { font-size: 2.5rem; color: #000; font-weight: 600; padding: 1rem 0; text-transform: none; }
+        .home .content p span { font-size: 2.5rem; color: rgb(204,9,9); font-weight: 600; }
+        .home .btn {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 1.6rem 3rem;
+            border-radius: 4em;
+            color: #fff;
+            background: #da0416;
+            box-shadow: 0px 5px 18px rgba(247,48,48,0.6);
+            font-family: "Nunito", sans-serif;
+            text-transform: capitalize;
+        }
+        .home .btn span { font-weight: 700; font-size: 1.7rem; letter-spacing: 0.1rem; }
+        .home .btn i { margin-left: 0.3rem; font-size: 1.5rem; }
+        .home .btn:hover { background: #a30512; }
+        .home .btn:hover i { transform: translateX(5px); }
+
+        .socials { margin-top: 3rem; }
+        .socials .social-icons { padding-left: 0; list-style: none; }
+        .socials .social-icons li { display: inline-block; margin-bottom: 14px; }
+        .social-icons a { font-size: 2rem; display: inline-block; line-height: 44px; color: #fff; background-color: #09011b; width: 44px; height: 44px; text-align: center; margin-right: 8px; border-radius: 100%; }
+        .social-icons a.linkedin:hover { background-color: #0072b1; }
+        .social-icons a.github:hover { background-color: #0e0e0e; }
+
+        @media (max-width: 450px) {
+            .home .image img { margin-top: 1rem; margin-left: 0; }
+            .home .content p { font-size: 2.2rem; }
+        }
+
+        /* ABOUT */
+        .about { background: rgb(255,255,255); }
+        .about .row { display: flex; flex-direction: row; gap: 2rem; flex-wrap: wrap; padding: 4rem; }
+        .about .row .image { text-align: center; flex: 1 1 35rem; }
+        .about .row .image img { margin: 1rem; width: 100%; height: 400px; border-radius: 5%; box-shadow: 0 5px 10px rgba(0,0,0,0.6); cursor: pointer; object-fit: cover; }
+        .about .row .content { flex: 1 1 45rem; padding: 3rem; }
+        .about .row .content h3 { color: rgb(27,27,27); font-size: 2.5rem; text-transform: capitalize; }
+        .about .row .content .tag { font-size: 1.4rem; color: #020133; font-weight: 600; margin-top: 1rem; text-transform: uppercase; }
+        .about .row .content p { font-size: 1.5rem; margin-top: 1.5rem; font-family: "Nunito"; font-weight: 600; text-transform: none; }
+        .about .row .content .box-container { display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: "Nunito"; font-weight: 600; }
+        .about .row .content .box-container .box p { text-transform: none; }
+        .about .row .content .box-container .box p span { color: #da0416; text-transform: capitalize; }
+        .resumebtn { margin-top: 3rem; }
+        .resumebtn .btn { display: inline-block; padding: 1.4rem 2.5rem; border-radius: 0.5em; color: #fff; background: #da0416; box-shadow: 0px 5px 10px rgba(247,48,48,0.6); font-family: "Nunito", sans-serif; text-transform: capitalize; }
+        .resumebtn .btn span { font-weight: 600; font-size: 1.8rem; letter-spacing: 0.1rem; }
+        .resumebtn .btn:hover { background: #8d0707; }
+
+        @media screen and (max-width: 600px) {
+            .about .row { padding: 0.5rem; margin-bottom: 7rem; }
+            .about .row .image img { width: 80%; }
+            .about .row .content { padding: 1rem; }
+        }
+
+        /* SKILLS */
+        .skills { min-height: 90vh; background: linear-gradient(to bottom, #57059e, #4a00e0); }
+        .skills h2 { color: #fff; }
+        .skills .heading span { color: rgb(212,192,6); }
+        .skills .container { background: rgba(0,0,22,0.4); color: #fff; border-radius: 1rem; padding: 2rem; width: 90%; margin: 2rem auto; }
+        .skills .container .row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.8rem; }
+        .skills .container .bar { margin-bottom: 15px; padding: 10px; border-radius: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); background: rgba(0,0,22,0.9); }
+        .skills .container .bar:hover { box-shadow: 0 8px 10px rgba(0,2,68,0.8) !important; background-color: rgba(0,0,0,0.9) !important; }
+        .skills .container .bar .info { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: 1rem; }
+        .skills .container .bar .info i { font-size: 4rem; }
+        .skills .container .bar .info span { font-size: 1.4rem; font-weight: 500; font-family: "Poppins"; text-align: center; text-transform: uppercase; }
+        .skills .container .bar .info img { border-radius: 0.4rem; }
+
+        @media screen and (max-width: 600px) {
+            .skills .container { padding: 0; margin: 0; width: 100%; margin-top: 5px; }
+            .skills .container .row { grid-template-columns: repeat(2, 1fr); margin: 1rem; padding: 2rem 0.2rem; gap: 1rem; }
+        }
+
+        /* EDUCATION */
+        .education { background: #e5ecfb; min-height: 80vh; }
+        .education .qoute { font-size: 1.5rem; text-align: center; font-family: "Nunito", sans-serif; font-weight: 600; margin-top: 0.5rem; text-transform: none; }
+        .education .box-container { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; flex-direction: column; }
+        .education .box-container .box { display: flex; flex-direction: row; width: 80%; border-radius: 0.5rem; box-shadow: 0.2rem 0.5rem 1rem rgba(0,0,0,0.2); position: relative; margin-top: 2rem; overflow: hidden; background: rgb(252,252,252); }
+        .education .box-container .box:hover { transform: scale(1.03); box-shadow: 1rem 0.5rem 1.2rem rgba(0,0,0,0.3); }
+        .education .box-container .box .content { position: relative; display: flex; flex-direction: column; padding: 2rem; flex: 1; }
+        .education .box-container .box .content h3 { font-size: 2.2rem; color: #012970; padding: 0.5rem 0; font-weight: 700; text-transform: capitalize; }
+        .education .box-container .box .content p { font-size: 1.5rem; text-transform: none; color: #444; }
+        .education .box-container .box .content .degree { font-size: 1.4rem; color: #666; font-style: italic; font-family: "Nunito"; }
+        .education h4 { font-size: 2rem; color: rgb(34,109,0); text-align: left; margin: 1rem 0 0 0; font-family: "Nunito", sans-serif; font-weight: 700; }
+        .education .cgpa { font-size: 1.5rem; color: #da0416; font-weight: 700; font-family: "Nunito"; margin-top: 0.5rem; }
+
+        @media screen and (max-width: 600px) {
+            .education .box-container .box { flex-direction: column; width: 100%; }
+        }
+
+        /* EXPERIENCE */
+        .experience { background: #f8f4ff; min-height: 80vh; }
+        .experience .timeline { position: relative; max-width: 1200px; margin: 3rem auto 0; }
+        .experience .timeline::after { content: ""; position: absolute; width: 6px; background: #020133; top: 0; bottom: 0; left: 50%; margin-left: -3px; z-index: 0; }
+        .experience .container { padding: 10px 40px; position: relative; background-color: inherit; width: 50%; }
+        .experience .container::after { content: "\f0b1"; position: absolute; width: 25px; height: 25px; right: -17px; background-color: #fff; border: 4px solid #ff9f55; top: 15px; border-radius: 50%; z-index: 100; font-size: 1.5rem; text-align: center; font-weight: 600; color: #02094b; font-family: "Font Awesome 5 Free"; }
+        .experience .left { left: 0; }
+        .experience .right { left: 50%; }
+        .experience .left::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; right: 30px; border: medium solid #f68c09; border-width: 10px 0 10px 10px; border-color: transparent transparent transparent #f68c09; }
+        .experience .right::before { content: " "; height: 0; position: absolute; top: 22px; width: 0; z-index: 1; left: 30px; border: medium solid #f68c09; border-width: 10px 10px 10px 0; border-color: transparent #f68c09 transparent transparent; }
+        .experience .right::after { left: -16px; }
+        .experience .exp-content { background-color: #f68c09; position: relative; border-radius: 6px; padding: 1.5rem; }
+        .experience .exp-content .tag { font-size: 1.2rem; color: #fff; font-weight: 600; margin-bottom: 0.5rem; text-transform: capitalize; }
+        .experience .exp-content .tag .date { float: right; font-size: 1.1rem; background: rgba(0,0,0,0.2); padding: 0.2rem 0.8rem; border-radius: 3rem; }
+        .experience .exp-content .desc h3 { font-size: 1.6rem; font-weight: 700; color: #1a0060; text-transform: capitalize; }
+        .experience .exp-content .desc .role { font-size: 1.3rem; font-style: italic; color: #fff; margin-bottom: 0.5rem; text-transform: capitalize; }
+        .experience .exp-content .desc ul { font-size: 1.2rem; padding-left: 1.5rem; text-transform: none; }
+        .experience .exp-content .desc ul li { margin-bottom: 0.3rem; }
+
+        @media screen and (max-width: 600px) {
+            .experience .timeline::after { left: 31px; }
+            .experience .container { width: 100%; padding-left: 8rem; padding-right: 2rem; }
+            .experience .container::before { left: 61px; border: medium solid #f68c09; border-width: 10px 10px 10px 0; border-color: transparent #f68c09 transparent transparent; }
+            .experience .left::after, .experience .right::after { left: 15px; }
+            .experience .right { left: 0%; }
+        }
+
+        /* PROJECTS */
+        .work { background: linear-gradient(to bottom, #000031, #00002c); }
+        .work h2 { color: #fff; padding: 1rem; }
+        .work .heading span { color: rgb(194,175,7); }
+        .work .box-container { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem; }
+        .work .box-container .box { flex: 1 1 30rem; border-radius: 0.5rem; box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1); position: relative; overflow: hidden; min-height: 28rem; background: #fff; }
+        .work .box-container .box .content { height: 100%; width: 100%; display: flex; flex-direction: column; }
+        .work .box-container .box .content .tag { display: flex; flex-direction: row; justify-content: space-between; align-items: center; min-height: 5rem; width: 100%; padding: 1rem 1.5rem; background: #da0416; color: #FFF; }
+        .work .box-container .box .content .tag h3 { font-size: 1.8rem; text-transform: capitalize; }
+        .work .desc { margin: 1.5rem; display: flex; flex-direction: column; justify-content: flex-start; flex: 1; }
+        .work .desc p { font-size: 1.4rem; color: #333; text-transform: none; line-height: 1.6; }
+        .work .desc .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .work .desc .tech-tags span { font-size: 1.1rem; background: #e5ecfb; color: #020133; padding: 0.3rem 0.8rem; border-radius: 2rem; font-weight: 600; text-transform: uppercase; }
+        .work .desc .research-badge { display: inline-block; margin-top: 1rem; font-size: 1.2rem; color: #fff; background: #2506ad; padding: 0.5rem 1rem; border-radius: 0.5rem; text-transform: none; }
+        .work .desc .btns { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .work .desc .btns .btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-size: 1.3rem; color: #fff; background: rgb(12,12,12); text-transform: capitalize; }
+        .work .desc .btns .btn:hover { background: #da0416; }
+
+        /* CERTIFICATIONS */
+        .certifications { background: #fff; min-height: 60vh; }
+        .certifications .cert-container { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; justify-content: center; }
+        .certifications .cert-card { flex: 1 1 28rem; background: linear-gradient(135deg, #f8f4ff, #e5ecfb); border-radius: 1rem; padding: 2.5rem; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-left: 5px solid #2506ad; transition: 0.3s; }
+        .certifications .cert-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .certifications .cert-card .cert-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .certifications .cert-card h3 { font-size: 1.8rem; color: #02094b; font-weight: 700; margin-bottom: 0.5rem; text-transform: capitalize; }
+        .certifications .cert-card .issuer { font-size: 1.3rem; color: #da0416; font-weight: 600; margin-bottom: 1rem; font-family: "Nunito"; text-transform: none; }
+        .certifications .cert-card .status { display: inline-block; font-size: 1.2rem; padding: 0.4rem 1rem; border-radius: 2rem; font-weight: 600; text-transform: capitalize; }
+        .certifications .cert-card .status.in-progress { background: #fff3cd; color: #856404; }
+        .certifications .cert-card .status.completed { background: #d4edda; color: #155724; }
+        .certifications .research-section { margin-top: 4rem; background: linear-gradient(135deg, #02094b, #2506ad); border-radius: 1rem; padding: 3rem; color: #fff; }
+        .certifications .research-section h3 { font-size: 2.2rem; font-weight: 700; margin-bottom: 1.5rem; text-transform: capitalize; }
+        .certifications .research-section .paper-card { background: rgba(255,255,255,0.1); border-radius: 0.8rem; padding: 2rem; border: 1px solid rgba(255,255,255,0.2); }
+        .certifications .research-section .paper-card h4 { font-size: 1.7rem; font-weight: 700; margin-bottom: 1rem; text-transform: none; }
+        .certifications .research-section .paper-card p { font-size: 1.4rem; text-transform: none; line-height: 1.6; opacity: 0.9; }
+        .certifications .research-section .paper-badge { display: inline-block; margin-top: 1rem; background: #ff9f55; color: #02094b; font-size: 1.3rem; font-weight: 700; padding: 0.5rem 1.5rem; border-radius: 2rem; text-transform: capitalize; }
+
+        /* TECHNICAL SKILLS DETAIL */
+        .tech-skills { background: #e5ecfb; min-height: 60vh; }
+        .tech-skills .skill-categories { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 3rem; }
+        .tech-skills .skill-category { flex: 1 1 35rem; background: #fff; border-radius: 1rem; padding: 2.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .tech-skills .skill-category h3 { font-size: 1.8rem; color: #da0416; font-weight: 700; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; text-transform: capitalize; }
+        .tech-skills .skill-category h3 i { font-size: 2rem; }
+        .tech-skills .skill-tags { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+        .tech-skills .skill-tags .tag { font-size: 1.3rem; background: #e5ecfb; color: #020133; padding: 0.5rem 1.2rem; border-radius: 0.5rem; font-weight: 600; border: 1px solid #c5d5f0; text-transform: none; }
+        .tech-skills .skill-tags .tag:hover { background: #da0416; color: #fff; border-color: #da0416; }
+
+        /* CONTACT */
+        .contact { background: #e5ecfb; min-height: 60vh; }
+        .contact .container { max-width: 1050px; width: 100%; background: #fff; border-radius: 1.5rem; margin: 2rem auto; box-shadow: 0 5px 10px rgba(0,0,0,0.15); padding: 3rem; }
+        .contact .container .content { display: flex; align-items: flex-start; justify-content: space-between; gap: 3rem; flex-wrap: wrap; }
+        .contact .content .image-box { flex: 1 1 30rem; }
+        .contact .content .image-box img { width: 100%; border-radius: 1rem; }
+        .contact .content form { flex: 1 1 30rem; }
+        form .form-group { display: flex; flex-direction: column; }
+        .form-group .field { height: 50px; display: flex; position: relative; margin: 1rem 0; width: 100%; }
+        form i.field-icon { position: absolute; top: 50%; left: 18px; color: rgb(51,51,51); font-size: 17px; pointer-events: none; transform: translateY(-50%); }
+        form .field input, form .message textarea { width: 100%; height: 100%; outline: none; padding: 0 16px 0 48px; font-size: 16px; font-family: "Poppins", sans-serif; border-radius: 5px; border: 1px solid rgb(51,51,51); background: #e5ecfb; }
+        .field input:focus, .message textarea:focus { border: 2px solid rgb(115,3,167); }
+        form .message { position: relative; margin: 1rem 0; width: 100%; }
+        form .message i.field-icon { top: 25px; font-size: 20px; left: 15px; }
+        form .message textarea { min-height: 130px; max-height: 230px; max-width: 100%; min-width: 100%; padding: 12px 20px 0 48px; }
+        form .button-area { display: flex; justify-content: flex-end; margin-top: 1rem; }
+        .button-area button { color: #fff; font-size: 1.8rem; cursor: pointer; border-radius: 5px; padding: 13px 25px; background: #2506ad; box-shadow: 0px 5px 10px rgba(48,68,247,0.6); font-family: "Nunito", sans-serif; }
+        .button-area button:hover { background: #421cec; }
+
+        @media (max-width: 900px) {
+            .contact .content .image-box { display: none; }
+        }
+
+        /* FOOTER */
+        .footer { min-height: auto; padding-top: 0; background: rgb(0,1,43); }
+        .footer .box-container { display: flex; justify-content: center; flex-wrap: wrap; }
+        .footer .box-container .box { flex: 1 1 25rem; margin: 2.5rem; }
+        .footer .box-container .box h3 { font-size: 2.5rem; color: #fff; padding-bottom: 1rem; font-weight: normal; text-transform: capitalize; }
+        .footer .box-container .box p { font-size: 1.5rem; color: #ccc; padding: 0.7rem 0; text-transform: none; }
+        .footer .box-container .box p i { padding-right: 1rem; color: #ffae00; }
+        .footer .box-container .box a { font-size: 1.5rem; color: rgb(238,238,238); padding: 0.3rem 0; display: block; text-transform: capitalize; }
+        .footer .box-container .box a:hover { color: #ffae00; }
+        .footer .box-container .box .share { display: flex; flex-wrap: wrap; padding: 1rem 0; }
+        .footer .box-container .box .share a { height: 4rem; width: 4rem; padding: 0.8rem; text-align: center; border-radius: 5rem; font-size: 1.7rem; margin-right: 1rem; background: rgb(230,230,230); color: #02094b; }
+        .footer .box-container .box .share a:hover { background: transparent; border: 0.1rem solid rgb(180,178,178); color: #ffae00; }
+        .footer .credit { padding: 1rem 0 0 0; text-align: center; font-size: 1.5rem; font-family: "Nunito", sans-serif; font-weight: 600; color: #fff; border-top: 0.1rem solid #fff3; }
+        .footer .credit a { color: #ffae00; }
+        .footer .fa-heart { color: #e90606; margin: 0 0.3rem; font-size: 1.5rem; animation: pound 0.35s infinite alternate; }
+        @keyframes pound { to { transform: scale(1.1); } }
+
+        /* SCROLL TOP */
+        #scroll-top { position: fixed; top: -140%; right: 2rem; padding: 1.3rem 1.5rem; font-size: 2rem; background: #ffae00; color: rgb(13,0,44); border-radius: 50%; transition: 1s linear; z-index: 1000; }
+        #scroll-top.active { top: calc(100% - 12rem); }
+
+        @media (max-width: 450px) {
+            html { font-size: 55%; }
+            section { padding: 2rem; }
+            .footer .box-container .box { margin: 1.5rem; }
+        }
+
+        /* Typing cursor */
+        .typing-text::after { content: "|"; animation: blink 0.7s infinite; }
+        @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/" class="logo"><i class="fas fa-code"></i> CodeWith CHINMAYI GS</a>
+    <div id="menu" class="fas fa-bars"></div>
+    <nav class="navbar">
+        <ul>
+            <li><a class="active" href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="home" id="home">
+    <div class="content">
+        <h2>Hi There,<br/> CHINMAYI GS <span></span></h2>
+        <p>I am a <span class="typing-text"></span></p>
+        <a href="#about" class="btn">
+            <span>About Me</span>
+            <i class="fas fa-arrow-circle-down"></i>
+        </a>
+        <div class="socials">
+            <ul class="social-icons">
+                <li><a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/chinmayi-gs-4139b8264" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+                <li><a class="github" aria-label="GitHub" href="#" target="_blank"><i class="fab fa-github"></i></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="image">
+        <img draggable="false" src="Abc.jpeg" alt="Profile Image">
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="heading"><i class="fas fa-user-alt"></i> About <span>Me</span></h2>
+    <div class="row">
+        <div class="image">
+            <img draggable="false" src="Abc.jpeg" alt="Profile Image">
+        </div>
+        <div class="content">
+            <h3>I'm Chinmayi GS</h3>
+            <span class="tag">Full Stack Developer | CS & Business Systems</span>
+            <p>A driven and meticulous Computer Science and Business Systems graduate with strong foundations in JavaScript, HTML5, CSS3, and REST APIs. Experienced in full-stack application development through internships and academic projects. Familiar with agile software development practices, version control, MVC Architecture, XML Views, OData Services, and SAP Fiori. Eager to contribute to scalable software solutions in a collaborative team environment.</p>
+            <div class="box-container">
+                <div class="box">
+                    <p><span>Age: </span>22</p>
+                    <p><span>Phone: </span>+91 9741730603</p>
+                    <p><span>CGPA: </span>8.5</p>
+                </div>
+                <div class="box">
+                    <p><span>Email: </span>chinmayigs25@gmail.com</p>
+                    <p><span>Place: </span>Davangere, India</p>
+                    <p><span>College: </span>Canara Engineering College</p>
+                </div>
+            </div>
+            <div class="resumebtn">
+                <a href="https://drive.google.com/file/d/1xOSHPHOIydHk4euXuvgbtuTtBgQAlLhl/view?usp=drivesdk" target="_blank" class="btn">
+                    <span>Resume</span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS ICONS -->
+<section class="skills" id="skills">
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Skills & <span>Abilities</span></h2>
+    <div class="container">
+        <div class="row">
+            <div class="bar"><div class="info"><i class="fab fa-java" style="color:#f89820;"></i><span>Java</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-copyright" style="color:#a8b9cc;"></i><span>C</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-js-square" style="color:#f7df1e;"></i><span>JavaScript</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-html5" style="color:#e34f26;"></i><span>HTML5</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-css3-alt" style="color:#1572b6;"></i><span>CSS3</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-react" style="color:#61dafb;"></i><span>React</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-leaf" style="color:#4db33d;"></i><span>MongoDB</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-database" style="color:#4479a1;"></i><span>MySQL</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-database" style="color:#336791;"></i><span>PostgreSQL</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-python" style="color:#3776ab;"></i><span>Flask</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-git-alt" style="color:#f05032;"></i><span>Git</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-docker" style="color:#2496ed;"></i><span>Docker</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-aws" style="color:#ff9900;"></i><span>AWS</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-cloud" style="color:#0070f3;"></i><span>SAP UI5</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-code" style="color:#007acc;"></i><span>VS Code</span></div></div>
+            <div class="bar"><div class="info"><i class="fab fa-github" style="color:#fff;"></i><span>GitHub</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-shield-alt" style="color:#ff6b6b;"></i><span>Cybersecurity</span></div></div>
+            <div class="bar"><div class="info"><i class="fas fa-robot" style="color:#ffd700;"></i><span>Gen AI</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNICAL SKILLS DETAIL -->
+<section class="tech-skills" id="tech-skills">
+    <h2 class="heading"><i class="fas fa-cogs"></i> Technical <span>Expertise</span></h2>
+    <div class="skill-categories">
+        <div class="skill-category">
+            <h3><i class="fas fa-code"></i> Languages</h3>
+            <div class="skill-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">Java</span>
+                <span class="tag">SQL</span>
+                <span class="tag">C</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-layer-group"></i> SAP & Frontend</h3>
+            <div class="skill-tags">
+                <span class="tag">SAP UI5 Fundamentals</span>
+                <span class="tag">SAP UI5 Architecture</span>
+                <span class="tag">MVC Architecture</span>
+                <span class="tag">XML Views</span>
+                <span class="tag">OData Services (Basic)</span>
+                <span class="tag">Fiori Concepts</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-globe"></i> Web Technologies</h3>
+            <div class="skill-tags">
+                <span class="tag">React</span>
+                <span class="tag">Flask</span>
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">REST APIs</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-database"></i> Databases</h3>
+            <div class="skill-tags">
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">MongoDB</span>
+                <span class="tag">MySQL</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-tools"></i> Tools & Platforms</h3>
+            <div class="skill-tags">
+                <span class="tag">Git (Version Control)</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">VS Code</span>
+                <span class="tag">Docker (Basic)</span>
+                <span class="tag">AWS (Basic)</span>
+                <span class="tag">Cloud Computing Fundamentals</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-laptop-code"></i> Software Development</h3>
+            <div class="skill-tags">
+                <span class="tag">SDLC</span>
+                <span class="tag">Application Development</span>
+                <span class="tag">UI Development</span>
+                <span class="tag">Testing</span>
+                <span class="tag">Debugging</span>
+                <span class="tag">Technical Documentation</span>
+                <span class="tag">Problem Solving</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3><i class="fas fa-microchip"></i> Core Computer Science</h3>
+            <div class="skill-tags">
+                <span class="tag">Data Structures & Algorithms</span>
+                <span class="tag">DBMS</span>
+                <span class="tag">Operating Systems</span>
+                <span class="tag">Computer Networks</span>
+                <span class="tag">OOPs</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+    <h1 class="heading"><i class="fas fa-graduation-cap"></i> My <span>Education</span></h1>
+    <p class="qoute">"Education is not the learning of facts, but the training of the mind to think."</p>
+    <div class="box-container">
+
+        <div class="box">
+            <div class="content">
+                <h3>BE — Computer Science & Business Systems</h3>
+                <p>Canara Engineering College, Mangalore</p>
+                <p class="degree">Visvesvaraya Technological University</p>
+                <h4>2022 – 2026</h4>
+                <p class="cgpa">CGPA: 8.5</p>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="content">
+                <h3>Pre-University (PCMB)</h3>
+                <p>Sri Siddaganga PU College, Karnataka</p>
+                <h4>Passed May 2022</h4>
+                <p class="cgpa">Percentage: 81.5%</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+    <h2 class="heading"><i class="fas fa-briefcase"></i> Professional <span>Experience</span></h2>
+    <div class="timeline">
+
+        <div class="container right">
+            <div class="exp-content">
+                <div class="tag">
+                    Full Stack Developer Intern
+                    <span class="date">Feb 2026</span>
+                </div>
+                <div class="desc">
+                    <h3>J Spiders</h3>
+                    <ul>
+                        <li>Developed database-driven applications using Java and SQL, performing testing, debugging, and technical documentation activities.</li>
+                        <li>Worked with JavaScript frameworks and front-end technologies, including HTML5 and CSS3, following agile software development practices and version control using Git.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container left">
+            <div class="exp-content">
+                <div class="tag">
+                    Full Stack Web Development Intern
+                    <span class="date">Aug 2025</span>
+                </div>
+                <div class="desc">
+                    <h3>Future Interns</h3>
+                    <ul>
+                        <li>Developed and maintained web applications by integrating frontend and backend components.</li>
+                        <li>Participated in testing, documentation, and project delivery activities throughout the software development lifecycle.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container right">
+            <div class="exp-content">
+                <div class="tag">
+                    Generative AI & Data Analytics
+                    <span class="date">Jul 2025</span>
+                </div>
+                <div class="desc">
+                    <h3>Tata Consultancy Services (TCS Forage)</h3>
+                    <ul>
+                        <li>Analyzed datasets and generated business insights through data interpretation, reporting, analytical problem-solving, and data-driven decision-making techniques.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container left">
+            <div class="exp-content">
+                <div class="tag">
+                    Cybersecurity Analyst
+                    <span class="date">Jul 2025</span>
+                </div>
+                <div class="desc">
+                    <h3>Tata Consultancy Services (TCS Forage)</h3>
+                    <ul>
+                        <li>Evaluated Identity and Access Management (IAM) controls, documented security findings, and supported cybersecurity best practices for access governance.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="work" id="projects">
+    <h2 class="heading"><i class="fas fa-laptop-code"></i> Projects <span>Made</span></h2>
+    <div class="box-container">
+
+        <div class="box">
+            <div class="content">
+                <div class="tag"><h3>Cryptography-Based College Voting System</h3></div>
+                <div class="desc">
+                    <p>Built a secure voting system using RSA/AES encryption, RESTful API integration, and front-end components like React and JavaScript. Applied RBAC and tamper-proof architecture. Eliminated election fraud risk — used in real college elections.</p>
+                    <div class="tech-tags">
+                        <span>React</span><span>Flask</span><span>C++</span><span>RSA/AES</span>
+                    </div>
+                    <span class="research-badge"><i class="fas fa-award"></i> Published — IEEE ICKECS 2026</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="content">
+                <div class="tag"><h3>Online Herbal Shopping Platform</h3></div>
+                <div class="desc">
+                    <p>Built a database-driven full-stack e-commerce platform with authentication, product management, inventory tracking, and MongoDB-based order processing system.</p>
+                    <div class="tech-tags">
+                        <span>Java</span><span>MongoDB</span><span>HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="content">
+                <div class="tag"><h3>Hospital Management System</h3></div>
+                <div class="desc">
+                    <p>Developed a healthcare management application supporting patient, doctor, and appointment management using Java and MongoDB with secure backend logic.</p>
+                    <div class="tech-tags">
+                        <span>Java</span><span>MongoDB</span><span>HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CERTIFICATIONS & ACHIEVEMENTS -->
+<section class="certifications" id="certifications">
+    <h2 class="heading"><i class="fas fa-certificate"></i> Certifications & <span>Achievements</span></h2>
+
+    <div class="cert-container">
+        <div class="cert-card">
+            <div class="cert-icon">🎓</div>
+            <h3>SAP UI5 Development</h3>
+            <p class="issuer">SAP Learning</p>
+            <span class="status in-progress">In Progress</span>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon">🤖</div>
+            <h3>Generative AI & Analytics</h3>
+            <p class="issuer">TCS Forage</p>
+            <span class="status completed">Completed</span>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon">☕</div>
+            <h3>Advanced Java with OOPs</h3>
+            <p class="issuer">Udemy</p>
+            <span class="status completed">Completed</span>
+        </div>
+        <div class="cert-card">
+            <div class="cert-icon">🛡️</div>
+            <h3>Cybersecurity & IAM</h3>
+            <p class="issuer">TCS Forage</p>
+            <span class="status completed">Completed</span>
+        </div>
+    </div>
+
+    <div class="research-section">
+        <h3><i class="fas fa-book-open"></i> Published Research Paper</h3>
+        <div class="paper-card">
+            <h4>"Cryptography-Based Secure Voting System for College Elections"</h4>
+            <p>Published at the IEEE 4th International Conference on Knowledge Engineering and Communication Systems (ICKECS 2026). The paper presents a novel approach to secure digital voting using RSA/AES encryption and role-based access control to eliminate electoral fraud.</p>
+            <span class="paper-badge"><i class="fas fa-check-circle"></i> IEEE ICKECS 2026</span>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="heading"><i class="fas fa-headset"></i> Get In <span>Touch</span></h2>
+    <div class="container">
+        <div class="content">
+            <div class="image-box">
+                <img src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/svg/1f4e7.svg" alt="Contact illustration" style="opacity:0.6;max-height:300px;object-fit:contain;">
+            </div>
+            <form onsubmit="return false;">
+                <div class="form-group">
+                    <div class="field">
+                        <input type="text" placeholder="Your Name" required>
+                        <i class="fas fa-user field-icon"></i>
+                    </div>
+                    <div class="field">
+                        <input type="email" placeholder="Your Email" required>
+                        <i class="fas fa-envelope field-icon"></i>
+                    </div>
+                    <div class="field">
+                        <input type="text" placeholder="Your Subject">
+                        <i class="fas fa-pen field-icon"></i>
+                    </div>
+                    <div class="message">
+                        <textarea placeholder="Your Message" required></textarea>
+                        <i class="fas fa-comment-dots field-icon"></i>
+                    </div>
+                </div>
+                <div class="button-area">
+                    <button type="submit">Send <i class="fas fa-paper-plane"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+    <div class="box-container">
+        <div class="box">
+            <h3>Chinmayi's Portfolio</h3>
+            <p>Thank you for visiting my personal portfolio website. Connect with me over socials.<br/><br/>Keep Rising 🚀</p>
+        </div>
+        <div class="box">
+            <h3>Quick Links</h3>
+            <a href="#home"><i class="fas fa-chevron-circle-right"></i> Home</a>
+            <a href="#about"><i class="fas fa-chevron-circle-right"></i> About</a>
+            <a href="#skills"><i class="fas fa-chevron-circle-right"></i> Skills</a>
+            <a href="#education"><i class="fas fa-chevron-circle-right"></i> Education</a>
+            <a href="#experience"><i class="fas fa-chevron-circle-right"></i> Experience</a>
+            <a href="#projects"><i class="fas fa-chevron-circle-right"></i> Projects</a>
+            <a href="#certifications"><i class="fas fa-chevron-circle-right"></i> Certifications</a>
+        </div>
+        <div class="box">
+            <h3>Contact Info</h3>
+            <p><i class="fas fa-phone"></i>+91 9741730603</p>
+            <p><i class="fas fa-envelope"></i>chinmayigs25@gmail.com</p>
+            <p><i class="fas fa-map-marked-alt"></i>Davangere, India</p>
+            <div class="share">
+                <a class="linkedin" aria-label="LinkedIn" href="https://www.linkedin.com/in/chinmayi-gs-4139b8264" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    <h1 class="credit">Designed & Developed <i class="fa fa-heart pulse"></i> by <a>CodeWithChinmayi</a></h1>
+</section>
+
+<a href="#home" aria-label="ScrollTop" class="fas fa-angle-up" id="scroll-top"></a>
+
+<script>
+    // Hamburger menu
+    const menuBtn = document.getElementById('menu');
+    const navbar = document.querySelector('.navbar');
+    menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('fa-times');
+        navbar.classList.toggle('nav-toggle');
+    });
+
+    // Typing animation
+    const typingTexts = ['Full Stack Developer', 'Java Developer', 'Web Developer', 'SAP UI5 Learner', 'Problem Solver'];
+    let ti = 0, ci = 0, deleting = false;
+    const typingEl = document.querySelector('.typing-text');
+    function type() {
+        const current = typingTexts[ti];
+        if (!deleting) {
+            typingEl.textContent = current.slice(0, ++ci);
+            if (ci === current.length) { deleting = true; setTimeout(type, 1500); return; }
+        } else {
+            typingEl.textContent = current.slice(0, --ci);
+            if (ci === 0) { deleting = false; ti = (ti + 1) % typingTexts.length; }
+        }
+        setTimeout(type, deleting ? 60 : 100);
+    }
+    type();
+
+    // Scroll top
+    const scrollTop = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+        scrollTop.classList.toggle('active', window.scrollY > 500);
+        document.querySelectorAll('header .navbar ul li a').forEach(link => {
+            const section = document.querySelector(link.getAttribute('href'));
+            if (section) {
+                const top = section.offsetTop - 100;
+                if (window.scrollY >= top && window.scrollY < top + section.offsetHeight) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
